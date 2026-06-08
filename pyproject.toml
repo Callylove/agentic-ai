@@ -1,14 +1,33 @@
 [project]
 name = "agentic-ai-bootcamp"
 version = "0.1.0"
-description = "Add your description here"
+description = "Agentic AI Bootcamp — CrewAI, LangGraph and RAG projects"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "dotenv>=0.9.9",
-    "ipykernel>=7.2.0",
-    "langchain>=1.3.2",
-    "openai>=2.38.0",
-    "requests>=2.34.2",
-    "tensorflow>=2.21.0",
+    # --- Existing dependencies ---
+    "python-dotenv>=1.0.0",       # loads your API keys from the .env file
+    "gradio>=5.0.0",              # builds quick UI demos in the browser
+    "ipykernel>=6.0.0",           # lets you run Jupyter notebooks
+    "pypdf>=4.0.0",               # reads PDF files (used in the RAG agent)
+    "requests>=2.31.0",           # makes HTTP requests
+
+    # --- LangChain ecosystem ---
+    "langchain>=0.3.0",           # core LangChain framework
+    "langchain-openai>=0.2.0",    # connects LangChain to OpenAI models
+    "langchain-community>=0.3.0", # extra loaders, tools and vectorstores
+
+    # --- CrewAI (Course 2) ---
+    "crewai>=0.80.0",             # builds multi-agent crews
+    "crewai-tools>=0.20.0",       # adds tools like web search to CrewAI agents
+
+    # --- LangGraph (Course 3) ---
+    "langgraph>=0.2.0",           # builds stateful agent graphs with memory
+
+    # --- Vector store for RAG (Course 4) ---
+    "faiss-cpu>=1.8.0",           # stores and searches document embeddings
+
+    # --- API server for deployment (Course 4) ---
+    "fastapi>=0.115.0",           # builds the web API endpoint
+    "uvicorn>=0.30.0",            # runs the FastAPI server
 ]

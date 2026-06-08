@@ -1,0 +1,77 @@
+================================================================================
+                              TAX INVOICE
+================================================================================
+
+INVOICE NUMBER:    VXC-2025-0047
+INVOICE DATE:      10 March 2025
+DUE DATE:          9 April 2025 (30 days net)
+PURCHASE ORDER:    MFG-PO-20250201
+
+--------------------------------------------------------------------------------
+FROM (VENDOR):
+Vertex AI Consulting Ltd
+8 Bishopsgate, London, EC2N 4BQ
+Company No: 09456789
+VAT No: GB 234 5678 90
+Email: billing@vertexaiconsulting.co.uk
+Tel: +44 20 7946 0123
+
+--------------------------------------------------------------------------------
+TO (CLIENT):
+Meridian Financial Group Plc
+Accounts Payable Department
+100 Cannon Street, London, EC4N 6EU
+Attn: Robert Adeyemi, Finance Manager
+Email: accounts@meridianfinancial.co.uk
+
+--------------------------------------------------------------------------------
+DESCRIPTION OF SERVICES RENDERED
+
+| # | Description                                          | Qty  | Unit Price | Amount     |
+|---|------------------------------------------------------|------|------------|------------|
+| 1 | AI Pipeline Development — Phase 1 (Design &          |      |            |            |
+|   | Architecture, Feb 2025)                              | 1    | £28,000.00 | £28,000.00 |
+|   |                                                      |      |            |            |
+| 2 | Senior AI Engineer — Time & Materials                |      |            |            |
+|   | (James Okonkwo, 40 hrs @ £225/hr)                   | 40   |   £225.00  |  £9,000.00 |
+|   |                                                      |      |            |            |
+| 3 | Junior AI Engineer — Time & Materials                |      |            |            |
+|   | (Priya Sharma, 60 hrs @ £140/hr)                    | 60   |   £140.00  |  £8,400.00 |
+|   |                                                      |      |            |            |
+| 4 | Cloud Infrastructure Setup (AWS EC2, S3, Lambda)     | 1    |  £4,200.00 |  £4,200.00 |
+|   |                                                      |      |            |            |
+| 5 | Third-Party API Licences (OpenAI, Azure Cognitive)   | 1    |  £1,850.00 |  £1,850.00 |
+|   |                                                      |      |            |            |
+| 6 | Travel & Expenses (client site visits x3)            | 1    |    £620.00 |    £620.00 |
+|   |                                                      |      |            |            |
+| 7 | Project Management & Reporting (Feb 2025)            | 1    |  £3,500.00 |  £3,500.00 |
+
+--------------------------------------------------------------------------------
+                                          SUBTOTAL:     £55,570.00
+                                          VAT (20%):    £11,114.00
+                                          TOTAL DUE:    £66,684.00
+--------------------------------------------------------------------------------
+
+PAYMENT DETAILS:
+Bank: Barclays Business Banking
+Account Name: Vertex AI Consulting Ltd
+Sort Code: 20-45-67
+Account Number: 83920471
+Reference: VXC-2025-0047
+
+PAYMENT TERMS:
+Payment is due within 30 days of the invoice date (by 9 April 2025).
+Late payments will incur interest at 4% above the Bank of England base rate per annum,
+accruing daily from the due date in accordance with the Late Payment of Commercial
+Debts (Interest) Act 1998.
+
+NOTES:
+This invoice covers Milestone 1 deliverables as defined in the Service Agreement
+dated 15 February 2025 (ref: MFG-PO-20250201). Full project completion expected
+by 30 June 2025. Please quote invoice number VXC-2025-0047 with all payments.
+
+For billing queries, contact: billing@vertexaiconsulting.co.uk
+
+================================================================================
+Thank you for your business.
+================================================================================

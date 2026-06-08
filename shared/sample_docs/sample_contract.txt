@@ -1,0 +1,97 @@
+SERVICE AGREEMENT
+
+This Service Agreement ("Agreement") is made and entered into as of 15th February 2025,
+by and between:
+
+SERVICE PROVIDER: Vertex AI Consulting Ltd, a company incorporated in England and Wales
+(Company No. 09456789), registered at 8 Bishopsgate, London, EC2N 4BQ ("Provider"); and
+
+CLIENT: Meridian Financial Group Plc, a public limited company incorporated in England
+and Wales (Company No. 03218765), with registered offices at 100 Cannon Street,
+London, EC4N 6EU ("Client").
+
+RECITALS
+The Client wishes to engage the Provider to deliver certain artificial intelligence
+consulting and implementation services, and the Provider has agreed to provide such
+services on the terms and conditions set out in this Agreement.
+
+THE PARTIES AGREE AS FOLLOWS:
+
+1. SERVICES TO BE DELIVERED
+The Provider shall deliver the following services ("Services") to the Client:
+(a) Design and development of a custom AI document processing pipeline capable of
+handling a minimum of 10,000 documents per day; (b) Integration of the pipeline with
+the Client's existing document management system (DMS); (c) Staff training sessions
+— a minimum of four (4) full-day workshops covering system operation and maintenance;
+(d) Post-deployment technical support for a period of ninety (90) days following
+go-live; and (e) Delivery of full technical documentation including architecture
+diagrams, API specifications, and user manuals.
+
+2. DELIVERY TIMELINE
+The Provider shall complete and deliver all Services by no later than 30 June 2025
+("Delivery Date"). Time is of the essence in respect of the Delivery Date. The
+Provider shall submit a detailed project plan within ten (10) business days of the
+Effective Date. Any material changes to the agreed timeline must be approved in
+writing by both parties.
+
+3. FEES AND PAYMENT TERMS
+The Client shall pay the Provider a total fixed fee of GBP 185,000 (one hundred and
+eighty-five thousand pounds sterling), payable in the following instalments:
+(a) 30% (GBP 55,500) upon signing of this Agreement;
+(b) 40% (GBP 74,000) upon completion of the development phase and Client acceptance;
+(c) 30% (GBP 55,500) upon final delivery and sign-off.
+All invoices are payable within thirty (30) days of receipt. Late payments shall
+accrue interest at a rate of 4% per annum above the Bank of England base rate,
+calculated daily from the due date until the date of actual payment.
+
+4. INTELLECTUAL PROPERTY
+All intellectual property rights in any deliverables, software, documentation, or
+materials created by the Provider specifically for the Client under this Agreement
+("Work Product") shall vest in and be owned by the Client upon full payment of all
+fees due. The Provider retains ownership of all pre-existing intellectual property,
+tools, frameworks, and methodologies used in delivering the Services, and grants the
+Client a perpetual, royalty-free licence to use the same to the extent incorporated
+in the Work Product.
+
+5. CONFIDENTIALITY
+Each party shall keep confidential all information received from the other party in
+connection with this Agreement and shall not disclose such information to any third
+party without prior written consent. This obligation shall survive termination of this
+Agreement for a period of five (5) years.
+
+6. WARRANTIES AND REPRESENTATIONS
+The Provider warrants that: (a) it has the necessary skills, experience, and resources
+to deliver the Services; (b) the Services will be performed with reasonable care and
+skill in accordance with industry standards; (c) the deliverables will conform to the
+agreed specifications; and (d) the deliverables will not infringe any third-party
+intellectual property rights.
+
+7. LIMITATION OF LIABILITY
+The Provider's total aggregate liability to the Client under or in connection with
+this Agreement, whether in contract, tort (including negligence), breach of statutory
+duty or otherwise, shall not exceed the total fees paid by the Client in the
+twelve (12) months immediately preceding the event giving rise to the claim.
+Neither party shall be liable for indirect, consequential, special, or punitive
+damages of any kind.
+
+8. TERMINATION
+Either party may terminate this Agreement: (a) for convenience, upon giving not less
+than sixty (60) days prior written notice to the other party; or (b) immediately upon
+written notice if the other party commits a material breach of this Agreement and
+(where such breach is capable of remedy) fails to remedy such breach within thirty (30)
+days of receiving written notice specifying the breach. Upon termination, the Client
+shall pay for all Services satisfactorily performed up to the date of termination.
+
+9. GOVERNING LAW
+This Agreement shall be governed by and construed in accordance with the laws of
+England and Wales. The parties irrevocably submit to the exclusive jurisdiction of
+the courts of England and Wales to settle any dispute arising under this Agreement.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement as of the date first
+written above.
+
+VERTEX AI CONSULTING LTD                    MERIDIAN FINANCIAL GROUP PLC
+Signed: _____________________               Signed: _____________________
+Name:   James Okonkwo                       Name:   Caroline Whitfield
+Title:  Director                            Title:  Chief Operating Officer
+Date:   15 February 2025                    Date:   15 February 2025

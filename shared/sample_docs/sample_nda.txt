@@ -1,0 +1,87 @@
+NON-DISCLOSURE AGREEMENT
+
+This Non-Disclosure Agreement ("Agreement") is entered into as of 1st January 2025,
+by and between:
+
+DISCLOSING PARTY: Nexus Legal Partners LLP, a limited liability partnership registered
+in England and Wales (Company No. 08812345), with its registered office at
+14 Finsbury Square, London, EC2A 1HP ("Nexus"); and
+
+RECEIVING PARTY: Orbis Technology Solutions Ltd, a company incorporated in England
+and Wales (Company No. 11234567), with its principal place of business at
+22 King Street, Manchester, M2 6AX ("Orbis").
+
+WHEREAS, Nexus wishes to disclose certain confidential information to Orbis for the
+purpose of evaluating a potential business partnership ("Purpose"), and both parties
+wish to protect such information from unauthorised disclosure.
+
+NOW, THEREFORE, the parties agree as follows:
+
+1. DEFINITION OF CONFIDENTIAL INFORMATION
+"Confidential Information" means any and all information disclosed by Nexus to Orbis,
+whether orally, in writing, or by any other means, that is designated as confidential
+or that reasonably should be understood to be confidential given the nature of the
+information and the circumstances of disclosure. This includes, without limitation,
+business plans, client lists, financial data, trade secrets, software code, legal
+strategies, and proprietary methodologies.
+
+2. OBLIGATIONS OF CONFIDENTIALITY
+Orbis agrees to: (a) hold all Confidential Information in strict confidence; (b) not
+disclose, publish, or disseminate any Confidential Information to any third party
+without the prior written consent of Nexus; (c) use the Confidential Information
+solely for the Purpose; (d) limit access to Confidential Information to those employees
+or contractors of Orbis who have a need to know and who are bound by confidentiality
+obligations no less restrictive than those set out herein; and (e) notify Nexus
+immediately upon discovery of any unauthorised use or disclosure of Confidential
+Information.
+
+3. TERM AND DURATION
+This Agreement shall commence on the date first written above and shall remain in full
+force and effect for a period of FIVE (5) YEARS from such date, unless earlier
+terminated by mutual written agreement of both parties. The obligations of
+confidentiality shall survive the expiry or termination of this Agreement for a
+further period of three (3) years.
+
+4. EXCEPTIONS
+The obligations in Clause 2 shall not apply to information that: (a) is or becomes
+publicly available through no fault of Orbis; (b) was already known to Orbis prior
+to disclosure, as evidenced by written records; (c) is independently developed by
+Orbis without reference to the Confidential Information; or (d) is required to be
+disclosed by law, court order, or governmental authority, provided that Orbis gives
+Nexus prompt written notice prior to such disclosure.
+
+5. RETURN OR DESTRUCTION OF INFORMATION
+Upon written request by Nexus, or upon termination of this Agreement, Orbis shall
+promptly return or certify the destruction of all Confidential Information and any
+copies, notes, or summaries thereof, within fourteen (14) calendar days of such
+request.
+
+6. NO LICENCE OR RIGHTS GRANTED
+Nothing in this Agreement shall be construed as granting Orbis any rights, licences,
+or interests in or to any Confidential Information, except the limited right to use
+the Confidential Information solely for the Purpose as described herein.
+
+7. INJUNCTIVE RELIEF
+Orbis acknowledges that any breach of this Agreement may cause irreparable harm to
+Nexus for which monetary damages would be an inadequate remedy. Accordingly, Nexus
+shall be entitled to seek injunctive or other equitable relief in addition to all
+other remedies available at law or in equity.
+
+8. GOVERNING LAW AND JURISDICTION
+This Agreement shall be governed by and construed in accordance with the laws of
+England and Wales. Any disputes arising out of or in connection with this Agreement
+shall be subject to the exclusive jurisdiction of the courts of England and Wales.
+
+9. ENTIRE AGREEMENT
+This Agreement constitutes the entire agreement between the parties with respect to
+the subject matter hereof and supersedes all prior discussions, negotiations, and
+agreements relating thereto.
+
+IN WITNESS WHEREOF, the parties have executed this Non-Disclosure Agreement as of
+the date first written above.
+
+NEXUS LEGAL PARTNERS LLP                    ORBIS TECHNOLOGY SOLUTIONS LTD
+Signed: _____________________               Signed: _____________________
+Name:   Sarah Thompson                      Name:   David Okafor
+Title:  Managing Partner                    Title:  Chief Executive Officer
+Date:   1 January 2025                      Date:   1 January 2025
