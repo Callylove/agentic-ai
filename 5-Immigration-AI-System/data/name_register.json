@@ -9,5 +9,45 @@
     "document_source": "Passport",
     "created_at": "2026-06-12T15:51:49.044316",
     "updated_at": "2026-06-12T15:51:49.044316"
+  },
+  {
+    "client_id": "c1234",
+    "legal_full_name": "Gary Hon",
+    "first_name": "Gary",
+    "middle_name": "Hon",
+    "last_name": "Hon",
+    "document_source": "Passport",
+    "created_at": "2026-06-12T16:05:26.968844",
+    "updated_at": "2026-06-12T16:05:26.968844"
+  },
+  {
+    "client_id": "C123",
+    "legal_full_name": "Peter James",
+    "first_name": "Peter",
+    "middle_name": null,
+    "last_name": "James",
+    "document_source": "Passport",
+    "created_at": "2026-06-12T16:08:14.457312",
+    "updated_at": "2026-06-12T16:08:14.457312"
+  },
+  {
+    "client_id": "REG-S03",
+    "legal_full_name": "David Lee Park",
+    "first_name": "David",
+    "middle_name": "Lee",
+    "last_name": "Park",
+    "document_source": "Passport",
+    "created_at": "2026-06-12T16:08:18.992022",
+    "updated_at": "2026-06-12T16:08:18.992022"
+  },
+  {
+    "client_id": "REG-S05",
+    "legal_full_name": "Zhang Wei",
+    "first_name": "Zhang",
+    "middle_name": null,
+    "last_name": "Wei",
+    "document_source": "Passport",
+    "created_at": "2026-06-12T16:08:24.704434",
+    "updated_at": "2026-06-12T16:08:24.704434"
   }
 ]

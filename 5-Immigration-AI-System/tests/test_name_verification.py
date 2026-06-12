@@ -203,6 +203,53 @@ def test_resolve_discrepancy():
     print("\n✓ TEST 6 PASSED")
 
 
+# ─── TEST 7: Registration name-parts mismatch ────────────────────────────────
+
+def test_registration_name_mismatch():
+    separator("TEST 7 — Registration Blocked When Name Parts Don't Match Legal Full Name")
+    tool = AddToNameRegisterTool()
+
+    cases = [
+        # (client_id, legal_full_name, first, middle, last, should_block, label)
+        # Last name misspelled
+        ("REG-T01", "James Robert Carter", "James", "Robert", "Cater",   True,  "last name misspelled"),
+        # Middle name missing from parts but present in legal name
+        ("REG-T02", "Anna Marie Collins",  "Anna",  "",       "Collins", True,  "middle name omitted from parts"),
+        # Correct — all parts match
+        ("REG-T03", "David Lee Park",      "David", "Lee",    "Park",    False, "all parts correct"),
+        # First name wrong
+        ("REG-T04", "Elizabeth Jane Moore","Liz",   "Jane",   "Moore",   True,  "first name is nickname"),
+        # Two-part name, no middle — correct
+        ("REG-T05", "Zhang Wei",           "Zhang", "",       "Wei",     False, "two-part name, no middle"),
+    ]
+
+    for client_id, legal, first, middle, last, expect_block, label in cases:
+        result = tool._run(
+            client_id=client_id,
+            legal_full_name=legal,
+            first_name=first,
+            middle_name=middle,
+            last_name=last,
+        )
+        blocked = "REGISTRATION BLOCKED" in result
+        icon = "OK" if blocked == expect_block else "FAIL"
+        print(f"  {icon} [{label}] legal='{legal}' parts='{first} {middle} {last}' → "
+              f"{'BLOCKED' if blocked else 'REGISTERED'} (expected {'BLOCKED' if expect_block else 'REGISTERED'})")
+        assert blocked == expect_block, \
+            f"FAIL [{label}]: expected {'BLOCKED' if expect_block else 'REGISTERED'}, got:\n{result}"
+
+    # Verify Peter was notified for each blocked registration
+    from notifications.notifier import get_notifications_for
+    from config import PETER_EMAIL
+    reg_notifs = [n for n in get_notifications_for(PETER_EMAIL)
+                  if n["type"] == "registration_discrepancy"]
+    expected_blocks = sum(1 for *_, block, _ in cases if block)
+    assert len(reg_notifs) >= expected_blocks, \
+        f"FAIL: Expected {expected_blocks} registration notifications, got {len(reg_notifs)}"
+    print(f"\n  Peter notified for {len(reg_notifs)} registration discrepancy(ies).")
+    print("\n✓ TEST 7 PASSED")
+
+
 # ─── Runner ───────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
@@ -215,6 +262,7 @@ if __name__ == "__main__":
         test_bypass_attempt()
         test_peter_notifications()
         test_resolve_discrepancy()
+        test_registration_name_mismatch()
         print("\n" + "=" * 60)
         print("  ALL NAME VERIFICATION TESTS PASSED ✓")
         print("=" * 60)

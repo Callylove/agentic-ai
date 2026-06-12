@@ -172,6 +172,31 @@ def notify_peter_overdue_stage(
     )
 
 
+def notify_peter_registration_discrepancy(
+    client_id: str, legal_full_name: str, reconstructed: str,
+    first_name: str, middle_name: str, last_name: str,
+    discrepancy_type: str, details: str,
+) -> dict:
+    return send_notification(
+        recipient=PETER_EMAIL,
+        subject=f"[REGISTRATION BLOCKED] Name Parts Mismatch — Client {client_id}",
+        body=(
+            f"A client registration has been blocked due to a mismatch between the\n"
+            f"legal full name and the individual name parts provided.\n\n"
+            f"Client ID        : {client_id}\n"
+            f"Legal Full Name  : '{legal_full_name}'\n"
+            f"Reconstructed    : '{reconstructed}'\n"
+            f"  First Name     : '{first_name}'\n"
+            f"  Middle Name    : '{middle_name}'\n"
+            f"  Last Name      : '{last_name}'\n\n"
+            f"Discrepancy Type : {discrepancy_type}\n"
+            f"Details          : {details}\n\n"
+            f"Please correct the name parts so they match the legal full name exactly."
+        ),
+        notification_type="registration_discrepancy",
+    )
+
+
 def notify_peter_name_discrepancy(
     check_id: str, client_id: str, doc_name: str,
     legal_name: str, discrepancy_type: str, details: str,

@@ -164,6 +164,35 @@ class AddToNameRegisterTool(BaseTool):
              last_name: str, middle_name: str = "",
              document_source: str = "Passport") -> str:
         from datetime import datetime
+        from notifications.notifier import notify_peter_registration_discrepancy
+
+        # ── Validate: reconstruct full name from parts and compare to legal_full_name ──
+        parts = [p for p in [first_name.strip(), middle_name.strip(), last_name.strip()] if p]
+        reconstructed = " ".join(parts)
+
+        is_match, disc_type, disc_details = _detect_discrepancy(reconstructed, legal_full_name)
+
+        if not is_match:
+            notify_peter_registration_discrepancy(
+                client_id=client_id,
+                legal_full_name=legal_full_name,
+                reconstructed=reconstructed,
+                first_name=first_name,
+                middle_name=middle_name,
+                last_name=last_name,
+                discrepancy_type=disc_type,
+                details=disc_details,
+            )
+            return (
+                f"REGISTRATION BLOCKED — Name parts do not match the legal full name.\n"
+                f"Legal full name  : '{legal_full_name}'\n"
+                f"Reconstructed    : '{reconstructed}' "
+                f"(first='{first_name}' middle='{middle_name}' last='{last_name}')\n"
+                f"Discrepancy type : {disc_type}\n"
+                f"Details          : {disc_details}\n"
+                f"Peter has been notified. Correct the name parts and try again."
+            )
+
         entries = _load_register()
         existing = next((e for e in entries if e["client_id"] == client_id), None)
         entry = {

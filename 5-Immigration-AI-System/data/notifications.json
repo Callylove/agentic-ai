@@ -18,5 +18,65 @@
     "sent_at": "2026-06-12T15:52:06.634160",
     "email_sent": true,
     "read": false
+  },
+  {
+    "id": "notif_20260612160810314697",
+    "recipient": "nwekechidimma88@gmail.com",
+    "subject": "[REGISTRATION BLOCKED] Name Parts Mismatch \u2014 Client REG-S01",
+    "body": "A client registration has been blocked due to a mismatch between the\nlegal full name and the individual name parts provided.\n\nClient ID        : REG-S01\nLegal Full Name  : 'James Robert Carter'\nReconstructed    : 'James Robert Cater'\n  First Name     : 'James'\n  Middle Name    : 'Robert'\n  Last Name      : 'Cater'\n\nDiscrepancy Type : spelling_variation\nDetails          : Possible spelling error: 'James Robert Cater' vs 'James Robert Carter'\n\nPlease correct the name parts so they match the legal full name exactly.",
+    "type": "registration_discrepancy",
+    "sent_at": "2026-06-12T16:08:10.314697",
+    "email_sent": true,
+    "read": false
+  },
+  {
+    "id": "notif_20260612160815130865",
+    "recipient": "nwekechidimma88@gmail.com",
+    "subject": "[REGISTRATION BLOCKED] Name Parts Mismatch \u2014 Client REG-S02",
+    "body": "A client registration has been blocked due to a mismatch between the\nlegal full name and the individual name parts provided.\n\nClient ID        : REG-S02\nLegal Full Name  : 'Anna Marie Collins'\nReconstructed    : 'Anna Collins'\n  First Name     : 'Anna'\n  Middle Name    : ''\n  Last Name      : 'Collins'\n\nDiscrepancy Type : middle_name_omission\nDetails          : Middle name(s) omitted in document: 'Anna Collins' vs 'Anna Marie Collins'\n\nPlease correct the name parts so they match the legal full name exactly.",
+    "type": "registration_discrepancy",
+    "sent_at": "2026-06-12T16:08:15.131867",
+    "email_sent": true,
+    "read": false
+  },
+  {
+    "id": "notif_20260612160818993529",
+    "recipient": "nwekechidimma88@gmail.com",
+    "subject": "[REGISTRATION BLOCKED] Name Parts Mismatch \u2014 Client REG-S04",
+    "body": "A client registration has been blocked due to a mismatch between the\nlegal full name and the individual name parts provided.\n\nClient ID        : REG-S04\nLegal Full Name  : 'Elizabeth Jane Moore'\nReconstructed    : 'Liz Jane Moore'\n  First Name     : 'Liz'\n  Middle Name    : 'Jane'\n  Last Name      : 'Moore'\n\nDiscrepancy Type : name_mismatch\nDetails          : Names do not match: 'Liz Jane Moore' vs 'Elizabeth Jane Moore'\n\nPlease correct the name parts so they match the legal full name exactly.",
+    "type": "registration_discrepancy",
+    "sent_at": "2026-06-12T16:08:18.993529",
+    "email_sent": true,
+    "read": false
+  },
+  {
+    "id": "notif_20260612160823465424",
+    "recipient": "nwekechidimma88@gmail.com",
+    "subject": "[HARD STOP] Name Discrepancy Detected \u2014 Client C123",
+    "body": "A name discrepancy has been detected. The document has been BLOCKED.\n\nCheck ID         : a2e5d0b4-fb2b-4724-b945-43bc5c27c0bd\nClient ID        : C123\nName in Document : Peter Harry\nLegal Name       : Peter James\nDiscrepancy Type : name_mismatch\nDetails          : Names do not match: 'Peter Harry' vs 'Peter James'\n\nThe document CANNOT proceed until you resolve and confirm the correct name.",
+    "type": "name_discrepancy",
+    "sent_at": "2026-06-12T16:08:23.465424",
+    "email_sent": true,
+    "read": false
+  },
+  {
+    "id": "notif_20260612160824705490",
+    "recipient": "nwekechidimma88@gmail.com",
+    "subject": "[REGISTRATION BLOCKED] Name Parts Mismatch \u2014 Client REG-S06",
+    "body": "A client registration has been blocked due to a mismatch between the\nlegal full name and the individual name parts provided.\n\nClient ID        : REG-S06\nLegal Full Name  : 'Mary Rillies'\nReconstructed    : 'Mary Rils'\n  First Name     : 'Mary'\n  Middle Name    : ''\n  Last Name      : 'Rils'\n\nDiscrepancy Type : name_mismatch\nDetails          : Names do not match: 'Mary Rils' vs 'Mary Rillies'\n\nPlease correct the name parts so they match the legal full name exactly.",
+    "type": "registration_discrepancy",
+    "sent_at": "2026-06-12T16:08:24.705490",
+    "email_sent": true,
+    "read": false
+  },
+  {
+    "id": "notif_20260612161127736181",
+    "recipient": "nwekechidimma88@gmail.com",
+    "subject": "[REGISTRATION BLOCKED] Name Parts Mismatch \u2014 Client C1234",
+    "body": "A client registration has been blocked due to a mismatch between the\nlegal full name and the individual name parts provided.\n\nClient ID        : C1234\nLegal Full Name  : 'Billy Fabs'\nReconstructed    : 'Billy John Fabs'\n  First Name     : 'Billy'\n  Middle Name    : 'John'\n  Last Name      : 'Fabs'\n\nDiscrepancy Type : name_mismatch\nDetails          : Names do not match: 'Billy John Fabs' vs 'Billy Fabs'\n\nPlease correct the name parts so they match the legal full name exactly.",
+    "type": "registration_discrepancy",
+    "sent_at": "2026-06-12T16:11:27.736181",
+    "email_sent": true,
+    "read": false
   }
 ]

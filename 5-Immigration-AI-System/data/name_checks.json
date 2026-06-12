@@ -26,5 +26,33 @@
     "resolved_by": null,
     "checked_at": "2026-06-12T15:53:11.639852",
     "check_id": "23f9fbda-98c5-4e0b-a524-600643194fed"
+  },
+  {
+    "document_type": "Passport",
+    "client_id": "c1234",
+    "name_in_document": "Gary Hon",
+    "legal_name": "Gary Hon",
+    "is_match": true,
+    "discrepancy_type": null,
+    "discrepancy_details": "",
+    "blocked": false,
+    "resolved": false,
+    "resolved_by": null,
+    "checked_at": "2026-06-12T16:05:38.363089",
+    "check_id": "9577c917-e08b-43a5-a5f2-cb3afefeacdc"
+  },
+  {
+    "document_type": "Passport",
+    "client_id": "C123",
+    "name_in_document": "Peter Harry",
+    "legal_name": "Peter James",
+    "is_match": false,
+    "discrepancy_type": "name_mismatch",
+    "discrepancy_details": "Names do not match: 'Peter Harry' vs 'Peter James'",
+    "blocked": true,
+    "resolved": false,
+    "resolved_by": null,
+    "checked_at": "2026-06-12T16:08:23.461534",
+    "check_id": "a2e5d0b4-fb2b-4724-b945-43bc5c27c0bd"
   }
 ]
