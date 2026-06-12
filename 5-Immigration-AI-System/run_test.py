@@ -17,40 +17,81 @@ def header(title: str):
 # ─── 1. Case Plan — generate, approve, activate ──────────────────────────────
 
 def test_case_plan_input():
-    from agents.case_plan_agent import generate_case_plan, approve_plan, activate_plan
+    from agents.case_plan_agent import (
+        generate_case_plan, approve_plan, activate_plan, reject_plan,
+    )
     from tools.case_plan_tools import _find_plan
 
     header("CASE PLAN TEST")
-    visa_type  = input("  Visa type  (e.g. L1, H1B, EB2, I-130): ").strip()
-    client_name = input("  Client name                           : ").strip()
-    client_id   = input("  Client ID  (e.g. CLT-001)             : ").strip()
+    visa_type   = input("  Visa type   (e.g. L1, H1B, EB2, I-130): ").strip()
+    client_name = input("  Client name                            : ").strip()
+    client_id   = input("  Client ID   (e.g. CLT-001)             : ").strip()
 
     print("\nRunning pipeline: Draft → Evaluate → Full Review → Admin email...")
     result = generate_case_plan(visa_type, client_name, client_id)
 
-    print(f"\nPlan ID  : {result.get('plan_id', 'N/A')}")
-    print(f"Revision : {result.get('revision_number', 1)}")
-    print(f"Status   : {result.get('status')}")
-    print(f"Eval     : {'PASS' if result.get('evaluation_passed') else 'FAIL'}")
+    # ── Approval loop — keeps running until Admin approves or max revisions hit ──
+    while True:
+        plan_id  = result.get("plan_id")
+        revision = result.get("revision_number", 1)
+        status   = result.get("status", "")
 
-    plan_id = result.get("plan_id")
-    if not plan_id:
-        return
+        if not plan_id:
+            print(f"\nPipeline could not produce a plan: {status}")
+            break
 
-    choice = input("\nApprove this plan? [y/n]: ").strip().lower()
-    if choice == "y":
-        out = approve_plan(plan_id)
-        print(f"\nApproval result: {out}")
+        if "MAX REVISIONS" in status:
+            print(f"\n{status}")
+            print("Manual review required — contact Admin directly.")
+            break
 
-        act = input("Activate plan now? [y/n]: ").strip().lower()
-        if act == "y":
-            out = activate_plan(plan_id)
-            print(f"Activation: {out}")
-    else:
-        reason = input("Rejection reason: ").strip()
-        from agents.case_plan_agent import reject_plan
-        out = reject_plan(plan_id, reason)
-        print(f"\nRejection + auto-revision result:\n{out}")
+        if "FAILED EVALUATION" in status:
+            print(f"\nEvaluation failed on revision {revision}. Check the evaluation report.")
+            break
+
+        print(f"\n{'─'*60}")
+        print(f"  Revision {revision} ready — plan_id: {plan_id}")
+        print(f"  Status  : {status}")
+        print(f"  Eval    : {'PASS' if result.get('evaluation_passed') else 'FAIL'}")
+        print(f"  (Review document has been emailed to Admin)")
+        print(f"{'─'*60}")
+
+        choice = input("\nAdmin decision — [a]pprove / [r]eject / [v]iew plan: ").strip().lower()
+
+        if choice == "v":
+            plan = _find_plan(plan_id)
+            if plan:
+                import json
+                print(json.dumps({k: v for k, v in plan.items()
+                                  if k not in ("review_document", "evaluation_report")},
+                                 indent=2))
+            continue  # stay in loop, show the decision prompt again
+
+        if choice == "a":
+            out = approve_plan(plan_id)
+            print(f"\nApproval result: {out}")
+
+            act = input("Activate plan now? [y/n]: ").strip().lower()
+            if act == "y":
+                out = activate_plan(plan_id)
+                print(f"Activation: {out}")
+            break  # done — exit the loop
+
+        if choice == "r":
+            reason = input("Rejection reason: ").strip()
+            result = reject_plan(plan_id, reason)
+
+            if isinstance(result, str):
+                # reject_plan returned an error string
+                print(f"Rejection error: {result}")
+                break
+
+            print(f"\nRevision {result.get('revision_number')} generated — "
+                  f"review sent to Admin. Waiting for your decision...")
+            # loop continues with the new revision's result dict
+        else:
+            print("  Please enter 'a', 'r', or 'v'.")
+            # loop continues with same revision
 
 
 # ─── 2. Name verification — register a client then check a document ──────────

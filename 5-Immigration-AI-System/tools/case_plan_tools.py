@@ -138,7 +138,7 @@ class SubmitForApprovalTool(BaseTool):
             return f"ERROR: Plan status is '{plan['status']}', must be 'draft' to submit."
         plan["status"] = PlanStatus.PENDING_APPROVAL
         _upsert_plan(plan)
-        notify_admin_case_plan_pending(plan_id, plan["visa_type"], plan["client_name"])
+        notify_admin_case_plan_pending(plan["visa_type"], plan["client_name"])
         return (
             f"Plan {plan_id} submitted for Admin approval. "
             f"Admin has been notified. Plan is LOCKED until approved."
@@ -172,7 +172,6 @@ class SubmitForAdminReviewTool(BaseTool):
         plan["status"] = PlanStatus.PENDING_APPROVAL
         _upsert_plan(plan)
         notify_admin_full_review(
-            plan_id=plan_id,
             visa_type=plan["visa_type"],
             client_name=plan["client_name"],
             review_document=plan["review_document"],
@@ -266,7 +265,6 @@ class CheckOverdueStagesTool(BaseTool):
                 stage["status"] = StageStatus.OVERDUE
                 overdue_found.append(stage)
                 notify_peter_overdue_stage(
-                    plan_id=plan_id,
                     client_name=plan_dict["client_name"],
                     stage_name=stage["name"],
                     expected_date=expected,

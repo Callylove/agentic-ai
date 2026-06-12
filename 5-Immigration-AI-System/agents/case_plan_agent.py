@@ -191,11 +191,12 @@ Immigration Case Management System
 5. COMPLIANCE NOTE
    Confirm the plan follows the firm's master case plan guide
 
-6. EVALUATION SUMMARY
-   Brief summary of evaluation findings (all criteria passed)
-
-7. RECOMMENDED NEXT STEPS
-   First 3 actions after Admin approves
+6. ADMIN ACTION REQUIRED
+   Do NOT list generic bullet points or say "submit the case plan".
+   Instead write two clear paragraphs:
+   - Paragraph 1 — APPROVE: what approving means and that it unlocks the case for activation.
+   - Paragraph 2 — REJECT: if changes are needed, reject with a specific written reason;
+     the system will automatically regenerate and resubmit for review.
 
 Use clear formatting with dividers and aligned columns.
 """
@@ -395,9 +396,10 @@ def regenerate_from_rejection(plan_id: str) -> dict:
 
 def reject_plan(plan_id: str, reason: str) -> str:
     """
-    Admin rejects a plan with a reason.
-    Automatically triggers a new revision so the pipeline retries without
-    manual intervention. Returns a combined status message.
+    Mark a plan as rejected with a reason and return the new plan_id from the
+    regenerated revision. Callers (e.g. run_test.py) are responsible for
+    waiting for the next approval decision — this function does NOT block.
+    Returns a result dict so the caller can track the new plan_id.
     """
     from tools.case_plan_tools import _find_plan as find, _upsert_plan as upsert
     from models.case_plan import PlanStatus as PS
@@ -411,18 +413,10 @@ def reject_plan(plan_id: str, reason: str) -> str:
     plan["status"] = PS.DRAFT
     plan["rejection_reason"] = reason
     upsert(plan)
-    print(f"\nPlan {plan_id} rejected by Admin. Reason: {reason}")
-    print("Starting automatic revision...\n")
+    print(f"\nPlan {plan_id} rejected. Reason: {reason}")
+    print("Regenerating revision...\n")
 
-    regen = regenerate_from_rejection(plan_id)
-    if "ERROR" in regen.get("status", "") or "MAX REVISIONS" in regen.get("status", ""):
-        return f"Plan {plan_id} rejected. Auto-regeneration failed: {regen['status']}"
-
-    return (
-        f"Plan {plan_id} rejected. Reason: {reason}\n"
-        f"Auto-generated revision {regen.get('revision_number')} "
-        f"(plan_id={regen.get('plan_id')}) — {regen.get('status')}"
-    )
+    return regenerate_from_rejection(plan_id)
 
 
 def approve_plan(plan_id: str, approved_by: str = "Admin") -> str:
