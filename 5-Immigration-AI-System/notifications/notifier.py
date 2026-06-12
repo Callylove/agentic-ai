@@ -39,6 +39,167 @@ def _append_to_log(notification: dict) -> None:
         json.dump(records, f, indent=2)
 
 
+# ─── Review document formatter ────────────────────────────────────────────────
+
+def _md(text: str) -> str:
+    """
+    Convert markdown inline markers to HTML after html-escaping.
+    Asterisks are not escaped by html.escape(), so this is safe to run after it.
+    """
+    import re
+    text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)   # **bold**
+    text = re.sub(r'\*([^*\s][^*]*?)\*', r'<em>\1</em>', text)       # *italic*
+    text = re.sub(r'__(.+?)__', r'<strong>\1</strong>', text)         # __bold__
+    return text
+
+
+def _format_review_block(text: str) -> str:
+    """
+    Convert the LLM-generated plain-text review document into readable HTML.
+    Detects: numbered section headers, stage lines, key-value pairs,
+    pipe-separated tables, bullet lists, and dividers.
+    Uses only inline styles compatible with all major email clients.
+    """
+    import re
+
+    lines = text.split('\n')
+    output = []
+    in_table = False
+    table_rows: list = []
+
+    def flush_table() -> None:
+        nonlocal in_table
+        if not table_rows:
+            in_table = False
+            return
+        t = (
+            '<table width="100%" cellpadding="0" cellspacing="0" '
+            'style="border-collapse:collapse;margin:10px 0 18px;font-size:12px;">'
+        )
+        for idx, row in enumerate(table_rows):
+            cells = [c.strip() for c in row.split('|')]
+            cells = [c for c in cells if c]
+            if not cells:
+                continue
+            is_hdr = idx == 0
+            bg = '#e8ecf2' if is_hdr else ('#f8fafc' if idx % 2 == 0 else '#ffffff')
+            tag = 'th' if is_hdr else 'td'
+            fw = 'font-weight:700;' if is_hdr else ''
+            t += f'<tr style="background-color:{bg};">'
+            for cell in cells:
+                t += (
+                    f'<{tag} style="padding:8px 12px;border:1px solid #dce3eb;'
+                    f'color:#1a2744;{fw}text-align:left;">'
+                    f'{_md(_html_lib.escape(cell))}</{tag}>'
+                )
+            t += '</tr>'
+        t += '</table>'
+        output.append(t)
+        table_rows.clear()
+        in_table = False
+
+    for raw_line in lines:
+        stripped = raw_line.rstrip()
+        lstripped = stripped.lstrip()
+        indent = len(stripped) - len(lstripped)
+
+        # ── Pipe-separated table rows ──────────────────────────────────────────
+        if stripped.count('|') >= 2:
+            # separator rows like ---+---  or ───+─── → skip
+            if re.match(r'^[\s\-\+\|─═]+$', stripped):
+                pass
+            else:
+                in_table = True
+                table_rows.append(stripped)
+            continue
+        elif in_table:
+            flush_table()
+
+        # ── Pure divider lines (═══, ───, ---) ────────────────────────────────
+        if re.match(r'^[\s\-=─═]{4,}$', stripped):
+            output.append(
+                '<hr style="border:0;border-top:1px solid #e0e6ed;margin:14px 0;">'
+            )
+            continue
+
+        # ── Empty line ─────────────────────────────────────────────────────────
+        if not stripped:
+            output.append('<div style="height:5px;"></div>')
+            continue
+
+        # ── Numbered section header (e.g. "1. CASE SUMMARY") ──────────────────
+        m = re.match(r'^(\d+)\.\s+([A-Z][A-Z0-9 &\-–\/]{2,})\s*$', lstripped)
+        if m:
+            output.append(
+                '<table width="100%" cellpadding="0" cellspacing="0" '
+                'style="margin:24px 0 10px;">'
+                '<tr><td style="background-color:#1a2744;padding:9px 16px;border-radius:5px;">'
+                f'<span style="color:#ffffff;font-size:13px;font-weight:700;letter-spacing:0.5px;">'
+                f'{_html_lib.escape(m.group(1))}. {_html_lib.escape(m.group(2))}'
+                f'</span></td></tr></table>'
+            )
+            continue
+
+        # ── Stage header (e.g. "Stage 3 — Document Review") ──────────────────
+        m = re.match(r'^(Stage\s+\d+)\s*[—:\-–]+\s*(.+)$', lstripped, re.IGNORECASE)
+        if m:
+            output.append(
+                '<table width="100%" cellpadding="0" cellspacing="0" '
+                'style="margin:14px 0 5px;">'
+                '<tr>'
+                '<td style="width:4px;background-color:#1a2744;border-radius:3px 0 0 3px;"></td>'
+                '<td style="background-color:#eef2f7;padding:8px 14px;">'
+                f'<span style="color:#1a2744;font-size:13px;font-weight:600;">'
+                f'{_html_lib.escape(m.group(1))} — {_html_lib.escape(m.group(2))}'
+                f'</span></td></tr></table>'
+            )
+            continue
+
+        # ── Key: Value line ────────────────────────────────────────────────────
+        m = re.match(r'^([A-Za-z][A-Za-z0-9 \/()\-]{1,35}?)\s*:\s*(.+)$', lstripped)
+        if m:
+            pad = f'padding-left:{indent * 6}px;' if indent > 0 else ''
+            output.append(
+                f'<p style="margin:4px 0;font-size:12px;{pad}">'
+                f'<span style="color:#6b7a8d;">{_html_lib.escape(m.group(1))}: </span>'
+                f'<span style="color:#1a2744;font-weight:500;">'
+                f'{_md(_html_lib.escape(m.group(2)))}</span></p>'
+            )
+            continue
+
+        # ── Bullet point ───────────────────────────────────────────────────────
+        if lstripped and lstripped[0] in '•-*–▪·':
+            bullet_text = lstripped[1:].strip()
+            pad = f'padding-left:{(indent + 1) * 8 + 4}px;'
+            output.append(
+                f'<p style="margin:3px 0;font-size:12px;{pad}color:#3d4f61;">'
+                f'<span style="color:#9aaabb;margin-right:5px;">•</span>'
+                f'{_md(_html_lib.escape(bullet_text))}</p>'
+            )
+            continue
+
+        # ── ALL-CAPS document header (e.g. "CASE PLAN REVIEW") ────────────────
+        if lstripped.isupper() and 3 < len(lstripped) < 60 and not lstripped[0].isdigit():
+            output.append(
+                f'<p style="margin:8px 0 3px;color:#8a9bb0;font-size:11px;font-weight:700;'
+                f'text-transform:uppercase;letter-spacing:2px;">'
+                f'{_html_lib.escape(lstripped)}</p>'
+            )
+            continue
+
+        # ── Regular text ───────────────────────────────────────────────────────
+        pad = f'padding-left:{indent * 6}px;' if indent > 0 else ''
+        output.append(
+            f'<p style="margin:3px 0;font-size:13px;line-height:1.5;color:#3d4f61;{pad}">'
+            f'{_md(_html_lib.escape(lstripped))}</p>'
+        )
+
+    if in_table:
+        flush_table()
+
+    return '\n'.join(output)
+
+
 # ─── HTML email template ──────────────────────────────────────────────────────
 
 def _build_html_email(
@@ -52,8 +213,8 @@ def _build_html_email(
 ) -> str:
     """
     Builds a styled HTML email.
-    rows     : list of (label, value) — values may contain safe HTML like <strong>
-    review_block : optional pre-formatted text block (case plan review document)
+    rows         : list of (label, value) — values may contain safe HTML like <strong>
+    review_block : optional case plan review document text — formatted into readable sections
     """
     timestamp = datetime.now().strftime("%d %b %Y, %H:%M")
 
@@ -70,16 +231,16 @@ def _build_html_email(
 
     review_html = ""
     if review_block:
-        escaped_review = _html_lib.escape(review_block)
-        review_html = f"""
-        <div style="margin-top:28px;">
-          <p style="margin:0 0 10px;color:#6b7a8d;font-size:11px;font-weight:700;
-                    text-transform:uppercase;letter-spacing:1.5px;">Case Plan Review Document</p>
-          <div style="background:#f8fafc;border:1px solid #dce3eb;border-radius:6px;padding:20px 24px;">
-            <pre style="margin:0;color:#1a2744;font-size:12px;line-height:1.7;
-                        white-space:pre-wrap;font-family:'Courier New',Courier,monospace;">{escaped_review}</pre>
-          </div>
-        </div>"""
+        formatted = _format_review_block(review_block)
+        review_html = (
+            '<tr><td style="padding:0 40px 36px;">'
+            '<p style="margin:0 0 12px;color:#6b7a8d;font-size:11px;font-weight:700;'
+            'text-transform:uppercase;letter-spacing:2px;border-top:1px solid #e8ecf0;'
+            'padding-top:24px;">Case Plan Review Document</p>'
+            '<div style="background:#f8fafc;border:1px solid #dce3eb;border-radius:8px;'
+            f'padding:24px 28px;">{formatted}</div>'
+            '</td></tr>'
+        )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -88,28 +249,27 @@ def _build_html_email(
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body style="margin:0;padding:0;background:#eef1f5;font-family:'Segoe UI',Helvetica,Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0"
-         style="background:#eef1f5;padding:36px 0;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f5;padding:36px 0;">
     <tr><td align="center">
-      <table width="620" cellpadding="0" cellspacing="0"
+      <table width="640" cellpadding="0" cellspacing="0"
              style="background:#ffffff;border-radius:10px;overflow:hidden;
                     box-shadow:0 4px 16px rgba(0,0,0,0.10);">
 
-        <!-- ── Header ── -->
+        <!-- ── Header ─────────────────────────────────────── -->
         <tr>
-          <td style="background:#1a2744;padding:30px 40px 24px;">
+          <td style="background-color:#1a2744;padding:30px 40px 24px;">
             <p style="margin:0 0 4px;color:#a8bbd4;font-size:11px;
                       letter-spacing:2.5px;text-transform:uppercase;">
               Foundation Builders Immigration
             </p>
             <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:600;
-                        line-height:1.3;">{_html_lib.escape(title)}</h1>
+                       line-height:1.3;">{_html_lib.escape(title)}</h1>
           </td>
         </tr>
 
-        <!-- ── Status badge ── -->
+        <!-- ── Status badge ────────────────────────────────── -->
         <tr>
-          <td style="background:{badge_color};padding:9px 40px;">
+          <td style="background-color:{badge_color};padding:9px 40px;">
             <p style="margin:0;color:#ffffff;font-size:11px;font-weight:700;
                       letter-spacing:1.8px;text-transform:uppercase;">
               {_html_lib.escape(badge_label)}
@@ -117,39 +277,39 @@ def _build_html_email(
           </td>
         </tr>
 
-        <!-- ── Body ── -->
+        <!-- ── Key details + action box ────────────────────── -->
         <tr>
-          <td style="padding:32px 40px 36px;">
-
-            <!-- Key details table -->
+          <td style="padding:32px 40px 28px;">
             <table width="100%" cellpadding="0" cellspacing="0"
-                   style="border-collapse:collapse;margin-bottom:28px;">
+                   style="border-collapse:collapse;margin-bottom:24px;">
               {rows_html}
             </table>
-
-            <!-- Action box -->
-            <div style="background:#fffbf0;border-left:4px solid #e8940a;
-                        border-radius:0 6px 6px 0;padding:16px 20px;">
-              <p style="margin:0 0 7px;color:#a86a00;font-size:11px;font-weight:700;
-                        text-transform:uppercase;letter-spacing:1.5px;">
-                {_html_lib.escape(action_title)}
-              </p>
-              <p style="margin:0;color:#1a2744;font-size:14px;line-height:1.7;">
-                {action_body}
-              </p>
-            </div>
-
-            {review_html}
-
+            <table width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                <td style="width:4px;background-color:#e8940a;border-radius:3px 0 0 3px;"></td>
+                <td style="background-color:#fffbf0;padding:14px 18px;">
+                  <p style="margin:0 0 6px;color:#a86a00;font-size:11px;font-weight:700;
+                            text-transform:uppercase;letter-spacing:1.5px;">
+                    {_html_lib.escape(action_title)}
+                  </p>
+                  <p style="margin:0;color:#1a2744;font-size:14px;line-height:1.7;">
+                    {action_body}
+                  </p>
+                </td>
+              </tr>
+            </table>
           </td>
         </tr>
 
-        <!-- ── Footer ── -->
+        <!-- ── Case plan review document (if present) ──────── -->
+        {review_html}
+
+        <!-- ── Footer ─────────────────────────────────────── -->
         <tr>
-          <td style="background:#f4f7fa;padding:14px 40px;border-top:1px solid #dce3eb;">
+          <td style="background-color:#f4f7fa;padding:14px 40px;border-top:1px solid #dce3eb;">
             <p style="margin:0;color:#9aaabb;font-size:11px;">
               Immigration AI System &nbsp;&middot;&nbsp; {timestamp}
-              &nbsp;&middot;&nbsp; Automated notification — please do not reply to this email.
+              &nbsp;&middot;&nbsp; Automated notification — do not reply.
             </p>
           </td>
         </tr>

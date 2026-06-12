@@ -98,7 +98,7 @@ if __name__ == "__main__":
 
     if not args:
         interactive_menu()
-    elif args[0] == "case-plan":
+    elif args[0] == "case-aplan":
         run_case_plan_tests()
     elif args[0] == "name-verification":
         run_name_verification_tests()

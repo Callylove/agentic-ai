@@ -903,6 +903,366 @@
     "visa_type": "L1",
     "client_name": "Gary Yerr",
     "client_id": "C454",
+    "status": "active",
+    "created_at": "2026-06-12T00:00:00Z",
+    "approved_at": "2026-06-12T16:43:29.211546",
+    "approved_by": "Admin",
+    "rejection_reason": null,
+    "notes": "",
+    "evaluation_passed": true,
+    "evaluation_report": "EVALUATION REPORT\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nVisa Type   : L1\nClient      : Gary Yerr\nTotal Stages: 12\n\nCHECKLIST:\n1. Completeness      : PASS \u2014 The plan includes 12 stages.\n2. Stage Names       : PASS \u2014 Stage names are clear and specific to the L1 visa type.\n3. Documents         : PASS \u2014 Every stage lists at least one required document.\n4. Timelines         : PASS \u2014 Estimated durations are realistic and non-zero.\n5. Dates             : PASS \u2014 Every stage has an expected completion date.\n6. Responsible Party : PASS \u2014 Every stage is assigned to a responsible party.\n7. Sequencing        : PASS \u2014 Stages follow a logical order.\n8. Coverage          : PASS \u2014 All key phases are covered: intake, document collection, form prep, filing, government processing, decision/outcome.\n\nOVERALL RESULT: PASS\nISSUES FOUND  : None\nRECOMMENDATIONS: None",
+    "review_document": "CASE PLAN REVIEW\nImmigration Case Management System\n\n1. CASE SUMMARY\n   Client Name: Gary Yerr\n   Visa Type: L1\n   Plan ID: f3b1c1b0-5c3e-4c3b-8c3e-1c3e5c3e1c3e\n   Date Prepared: 2026-06-12\n   Total Stages: 12\n   Estimated Duration: 25\u201330 business days\n   Target Completion Date: 2026-10-20\n\n2. STAGE-BY-STAGE BREAKDOWN\n   Stage | Name                                         | Responsible Party            | Duration (days) | Expected Completion Date\n   ------|----------------------------------------------|------------------------------|------------------|--------------------------\n   1     | Client Intake & Questionnaire                | Paralegal                   | 5                | 2026-06-17               \n   2     | Application Form Preparation                 | Attorney / Paralegal        | 8                | 2026-06-25               \n   3     | Additional Questions (if needed)            | Paralegal                   | 3                | 2026-06-28               \n   4     | Supporting Documents Collection              | Client                       | 6                | 2026-07-06               \n   5     | Document Review & Further Requests           | Peter (Case Manager)        | 3                | 2026-07-09               \n   6     | Form G-28 (Attorney Representation)          | Attorney                    | 1                | 2026-07-10               \n   7     | Form I-129S / Supplemental Forms            | Attorney                    | 2                | 2026-07-12               \n   8     | Petition Preparation & Client Approval       | Attorney                    | 3                | 2026-07-15               \n   9     | Filing Fee Payment                           | Admin                        | 1                | 2026-07-16               \n   10    | Petition Submission                          | Attorney                    | 1                | 2026-07-17               \n   11    | Government Processing / Await Decision       | Peter (Case Manager)        | 90               | 2026-10-15               \n   12    | Approval & Next Steps                        | Attorney / Paralegal        | 5                | 2026-10-20               \n\n3. CONSOLIDATED DOCUMENT CHECKLIST\n   Stage 1: Client Intake & Questionnaire\n   - Engagement letter\n   - Payment receipt\n   - Completed questionnaire\n   \n   Stage 2: Application Form Preparation\n   - Form I-129\n   - Form I-129S\n   - Form I-539\n   - Form I-797\n   - Form G-28\n   \n   Stage 3: Additional Questions (if needed)\n   - Client clarification responses\n   \n   Stage 4: Supporting Documents Collection\n   - Passport\n   - Birth/marriage certificates\n   - Police clearances\n   - Financial records\n   - Sponsor documents\n   - Photos\n   \n   Stage 5: Document Review & Further Requests\n   - Document review checklist\n   - Correction requests\n   \n   Stage 6: Form G-28 (Attorney Representation)\n   - Form G-28\n   \n   Stage 7: Form I-129S / Supplemental Forms\n   - Form I-129S\n   - Supporting declarations\n   \n   Stage 8: Petition Preparation & Client Approval\n   - Complete petition package\n   - Cover letter\n   - All supporting docs\n   \n   Stage 9: Filing Fee Payment\n   - Invoice\n   - Payment confirmation\n   - Filing fee receipt\n   \n   Stage 10: Petition Submission\n   - Filed petition\n   - USCIS receipt notice (I-797)\n   \n   Stage 11: Government Processing / Await Decision\n   - Receipt notice\n   - RFE responses if needed\n   \n   Stage 12: Approval & Next Steps\n   - Approval notice (I-797)\n   - DS-260\n   - NVC checklist\n\n4. TIMELINE OVERVIEW\n   Stage | Name                                         | Expected Completion Date\n   ------|----------------------------------------------|--------------------------\n   1     | Client Intake & Questionnaire                | 2026-06-17               \n   2     | Application Form Preparation                 | 2026-06-25               \n   3     | Additional Questions (if needed)            | 2026-06-28               \n   4     | Supporting Documents Collection              | 2026-07-06               \n   5     | Document Review & Further Requests           | 2026-07-09               \n   6     | Form G-28 (Attorney Representation)          | 2026-07-10               \n   7     | Form I-129S / Supplemental Forms            | 2026-07-12               \n   8     | Petition Preparation & Client Approval       | 2026-07-15               \n   9     | Filing Fee Payment                           | 2026-07-16               \n   10    | Petition Submission                          | 2026-07-17               \n   11    | Government Processing / Await Decision       | 2026-10-15               \n   12    | Approval & Next Steps                        | 2026-10-20               \n\n5. COMPLIANCE NOTE\n   The plan follows the firm's master case plan guide, ensuring all stages, documents, and timelines are in accordance with established protocols.\n\n6. ADMIN ACTION REQUIRED\n   - APPROVE: Approving this case plan will unlock the case for activation, allowing the team to proceed with the outlined stages and ensure timely processing of the client's L1 visa application.\n   - REJECT: If any changes are needed, please reject the plan with a specific written reason. The system will automatically regenerate and resubmit for review.",
+    "stages": [
+      {
+        "stage_number": 1,
+        "name": "Client Intake & Questionnaire",
+        "description": "Send questionnaire to client for completion",
+        "documents_required": [
+          "Engagement letter",
+          "payment receipt",
+          "completed questionnaire"
+        ],
+        "responsible_party": "Paralegal",
+        "estimated_duration_days": 5,
+        "expected_completion_date": "2026-06-17",
+        "status": "pending"
+      },
+      {
+        "stage_number": 2,
+        "name": "Application Form Preparation",
+        "description": "Begin completing all application forms",
+        "documents_required": [
+          "Form I-129",
+          "Form I-129S",
+          "Form I-539",
+          "Form I-797",
+          "Form G-28"
+        ],
+        "responsible_party": "Attorney / Paralegal",
+        "estimated_duration_days": 8,
+        "expected_completion_date": "2026-06-25",
+        "status": "pending"
+      },
+      {
+        "stage_number": 3,
+        "name": "Additional Questions (if needed)",
+        "description": "Send follow-up clarification questions to client",
+        "documents_required": [
+          "Client clarification responses"
+        ],
+        "responsible_party": "Paralegal",
+        "estimated_duration_days": 3,
+        "expected_completion_date": "2026-06-28",
+        "status": "pending"
+      },
+      {
+        "stage_number": 4,
+        "name": "Supporting Documents Collection",
+        "description": "Send client list of additional required documents",
+        "documents_required": [
+          "Passport",
+          "birth/marriage certificates",
+          "police clearances",
+          "financial records",
+          "sponsor documents",
+          "photos"
+        ],
+        "responsible_party": "Client",
+        "estimated_duration_days": 6,
+        "expected_completion_date": "2026-07-06",
+        "status": "pending"
+      },
+      {
+        "stage_number": 5,
+        "name": "Document Review & Further Requests",
+        "description": "Review submitted documents; request corrections if needed",
+        "documents_required": [
+          "Document review checklist",
+          "correction requests"
+        ],
+        "responsible_party": "Peter (Case Manager)",
+        "estimated_duration_days": 3,
+        "expected_completion_date": "2026-07-09",
+        "status": "pending"
+      },
+      {
+        "stage_number": 6,
+        "name": "Form G-28 (Attorney Representation)",
+        "description": "Prepare and send Form G-28 for online signature",
+        "documents_required": [
+          "Form G-28"
+        ],
+        "responsible_party": "Attorney",
+        "estimated_duration_days": 1,
+        "expected_completion_date": "2026-07-10",
+        "status": "pending"
+      },
+      {
+        "stage_number": 7,
+        "name": "Form I-129S / Supplemental Forms",
+        "description": "Prepare supplemental forms for manual signature",
+        "documents_required": [
+          "Form I-129S",
+          "supporting declarations"
+        ],
+        "responsible_party": "Attorney",
+        "estimated_duration_days": 2,
+        "expected_completion_date": "2026-07-12",
+        "status": "pending"
+      },
+      {
+        "stage_number": 8,
+        "name": "Petition Preparation & Client Approval",
+        "description": "Assemble complete petition package for client review and approval",
+        "documents_required": [
+          "Complete petition package",
+          "cover letter",
+          "all supporting docs"
+        ],
+        "responsible_party": "Attorney",
+        "estimated_duration_days": 3,
+        "expected_completion_date": "2026-07-15",
+        "status": "pending"
+      },
+      {
+        "stage_number": 9,
+        "name": "Filing Fee Payment",
+        "description": "Invoice client; collect filing fee payment",
+        "documents_required": [
+          "Invoice",
+          "payment confirmation",
+          "filing fee receipt"
+        ],
+        "responsible_party": "Admin",
+        "estimated_duration_days": 1,
+        "expected_completion_date": "2026-07-16",
+        "status": "pending"
+      },
+      {
+        "stage_number": 10,
+        "name": "Petition Submission",
+        "description": "Submit petition to USCIS / relevant authority",
+        "documents_required": [
+          "Filed petition",
+          "USCIS receipt notice (I-797)"
+        ],
+        "responsible_party": "Attorney",
+        "estimated_duration_days": 1,
+        "expected_completion_date": "2026-07-17",
+        "status": "pending"
+      },
+      {
+        "stage_number": 11,
+        "name": "Government Processing / Await Decision",
+        "description": "Monitor case; respond to any RFEs",
+        "documents_required": [
+          "Receipt notice",
+          "RFE responses if needed"
+        ],
+        "responsible_party": "Peter (Case Manager)",
+        "estimated_duration_days": 90,
+        "expected_completion_date": "2026-10-15",
+        "status": "pending"
+      },
+      {
+        "stage_number": 12,
+        "name": "Approval & Next Steps",
+        "description": "Upon approval, invoice and initiate next phase (consular processing, AOS, or visa issuance)",
+        "documents_required": [
+          "Approval notice (I-797)",
+          "DS-260",
+          "NVC checklist"
+        ],
+        "responsible_party": "Attorney / Paralegal",
+        "estimated_duration_days": 5,
+        "expected_completion_date": "2026-10-20",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "plan_id": "b1c1e1c4-1c3e-4b5e-8c3e-1b2c1e1c4b1c",
+    "visa_type": "L1",
+    "client_name": "Rose James",
+    "client_id": "C768",
+    "status": "approved",
+    "created_at": "2026-06-12T00:00:00Z",
+    "approved_at": "2026-06-12T16:52:45.631477",
+    "approved_by": "Admin",
+    "rejection_reason": null,
+    "notes": "",
+    "evaluation_passed": true,
+    "evaluation_report": "EVALUATION REPORT\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nVisa Type   : L1\nClient      : Rose James\nTotal Stages: 12\n\nCHECKLIST:\n1. Completeness      : PASS \u2014 The plan includes 12 stages, exceeding the minimum requirement of 4.\n2. Stage Names       : PASS \u2014 Stage names are clear and specific to the L1 visa type.\n3. Documents         : PASS \u2014 Every stage lists at least one required document.\n4. Timelines         : PASS \u2014 Estimated durations are realistic and non-zero.\n5. Dates             : PASS \u2014 Every stage has an expected completion date.\n6. Responsible Party : PASS \u2014 Every stage is assigned to a responsible party.\n7. Sequencing        : PASS \u2014 Stages follow a logical order.\n8. Coverage          : PASS \u2014 All key phases are covered: intake, document collection, form prep, filing, government processing, decision/outcome.\n\nOVERALL RESULT: PASS\nISSUES FOUND  : None\nRECOMMENDATIONS: None",
+    "review_document": "# CASE PLAN REVIEW\nImmigration Case Management System\n\n---\n\n## 1. CASE SUMMARY\n- **Client Name**: Rose James  \n- **Visa Type**: L1  \n- **Plan ID**: b1c1e1c4-1c3e-4b5e-8c3e-1b2c1e1c4b1c  \n- **Date Prepared**: 2026-06-12  \n- **Total Stages**: 12  \n- **Estimated Duration**: 25\u201330 business days (excluding government processing time)  \n- **Target Completion Date**: 2026-10-20  \n\n---\n\n## 2. STAGE-BY-STAGE BREAKDOWN\n\n| Stage Number | Name                                      | Responsible Party          | Duration (Days) | Expected Completion Date | Documents Required                                         |\n|--------------|-------------------------------------------|----------------------------|------------------|--------------------------|----------------------------------------------------------|\n| 1            | Client Intake & Questionnaire             | Paralegal                  | 5                | 2026-06-17               | Engagement letter, payment receipt, completed questionnaire |\n| 2            | Application Form Preparation              | Attorney / Paralegal       | 8                | 2026-06-25               | All applicable USCIS forms (I-129, I-129S, etc.)        |\n| 3            | Additional Questions (if needed)          | Paralegal                  | 3                | 2026-06-28               | Client clarification responses                             |\n| 4            | Supporting Documents Collection            | Client                     | 6                | 2026-07-06               | Passport, birth/marriage certificates, police clearances, financial records, sponsor documents, photos |\n| 5            | Document Review & Further Requests        | Peter (Case Manager)       | 3                | 2026-07-09               | Document review checklist, correction requests            |\n| 6            | Form G-28 (Attorney Representation)       | Attorney                   | 1                | 2026-07-10               | Form G-28                                                |\n| 7            | Form I-129S / Supplemental Forms          | Attorney                   | 2                | 2026-07-12               | Form I-129S, supporting declarations                      |\n| 8            | Petition Preparation & Client Approval     | Attorney                   | 3                | 2026-07-15               | Complete petition package, cover letter, all supporting docs |\n| 9            | Filing Fee Payment                        | Admin                      | 1                | 2026-07-16               | Invoice, payment confirmation, filing fee receipt        |\n| 10           | Petition Submission                       | Attorney                   | 1                | 2026-07-17               | Filed petition, USCIS receipt notice (I-797)            |\n| 11           | Government Processing / Await Decision    | Peter (Case Manager)       | 90               | 2026-10-15               | Receipt notice, RFE responses if needed                  |\n| 12           | Approval & Next Steps                    | Attorney / Paralegal       | 5                | 2026-10-20               | Approval notice (I-797), DS-160, NVC checklist          |\n\n---\n\n## 3. CONSOLIDATED DOCUMENT CHECKLIST\n\n| Stage | Documents Required                                         |\n|-------|----------------------------------------------------------|\n| 1     | Engagement letter, payment receipt, completed questionnaire |\n| 2     | All applicable USCIS forms (I-129, I-129S, etc.)        |\n| 3     | Client clarification responses                             |\n| 4     | Passport, birth/marriage certificates, police clearances, financial records, sponsor documents, photos |\n| 5     | Document review checklist, correction requests            |\n| 6     | Form G-28                                                |\n| 7     | Form I-129S, supporting declarations                      |\n| 8     | Complete petition package, cover letter, all supporting docs |\n| 9     | Invoice, payment confirmation, filing fee receipt        |\n| 10    | Filed petition, USCIS receipt notice (I-797)            |\n| 11    | Receipt notice, RFE responses if needed                  |\n| 12    | Approval notice (I-797), DS-160, NVC checklist          |\n\n---\n\n## 4. TIMELINE OVERVIEW\n\n| Stage | Name                                      | Expected Completion Date |\n|-------|-------------------------------------------|--------------------------|\n| 1     | Client Intake & Questionnaire             | 2026-06-17               |\n| 2     | Application Form Preparation              | 2026-06-25               |\n| 3     | Additional Questions (if needed)          | 2026-06-28               |\n| 4     | Supporting Documents Collection            | 2026-07-06               |\n| 5     | Document Review & Further Requests        | 2026-07-09               |\n| 6     | Form G-28 (Attorney Representation)       | 2026-07-10               |\n| 7     | Form I-129S / Supplemental Forms          | 2026-07-12               |\n| 8     | Petition Preparation & Client Approval     | 2026-07-15               |\n| 9     | Filing Fee Payment                        | 2026-07-16               |\n| 10    | Petition Submission                       | 2026-07-17               |\n| 11    | Government Processing / Await Decision    | 2026-10-15               |\n| 12    | Approval & Next Steps                    | 2026-10-20               |\n\n---\n\n## 5. COMPLIANCE NOTE\nThe plan follows the firm's master case plan guide, meeting all necessary criteria for completeness, clarity, and logical sequencing.\n\n---\n\n## 6. ADMIN ACTION REQUIRED\n- **APPROVE**: Approving this case plan will unlock the case for activation, allowing the team to proceed with the outlined stages and ensure timely processing of the client's L1 visa application.\n  \n- **REJECT**: If changes are needed, please reject the plan with a specific written reason. The system will automatically regenerate and resubmit for review, ensuring that all necessary adjustments are made promptly.",
+    "stages": [
+      {
+        "stage_number": 1,
+        "name": "Client Intake & Questionnaire",
+        "description": "Send questionnaire to client for completion",
+        "documents_required": [
+          "Engagement letter",
+          "payment receipt",
+          "completed questionnaire"
+        ],
+        "responsible_party": "Paralegal",
+        "estimated_duration_days": 5,
+        "expected_completion_date": "2026-06-17",
+        "status": "pending"
+      },
+      {
+        "stage_number": 2,
+        "name": "Application Form Preparation",
+        "description": "Begin completing all application forms",
+        "documents_required": [
+          "All applicable USCIS forms (I-129, I-129S, etc.)"
+        ],
+        "responsible_party": "Attorney / Paralegal",
+        "estimated_duration_days": 8,
+        "expected_completion_date": "2026-06-25",
+        "status": "pending"
+      },
+      {
+        "stage_number": 3,
+        "name": "Additional Questions (if needed)",
+        "description": "Send follow-up clarification questions to client",
+        "documents_required": [
+          "Client clarification responses"
+        ],
+        "responsible_party": "Paralegal",
+        "estimated_duration_days": 3,
+        "expected_completion_date": "2026-06-28",
+        "status": "pending"
+      },
+      {
+        "stage_number": 4,
+        "name": "Supporting Documents Collection",
+        "description": "Send client list of additional required documents",
+        "documents_required": [
+          "Passport",
+          "birth/marriage certificates",
+          "police clearances",
+          "financial records",
+          "sponsor documents",
+          "photos"
+        ],
+        "responsible_party": "Client",
+        "estimated_duration_days": 6,
+        "expected_completion_date": "2026-07-06",
+        "status": "pending"
+      },
+      {
+        "stage_number": 5,
+        "name": "Document Review & Further Requests",
+        "description": "Review submitted documents; request corrections if needed",
+        "documents_required": [
+          "Document review checklist",
+          "correction requests"
+        ],
+        "responsible_party": "Peter (Case Manager)",
+        "estimated_duration_days": 3,
+        "expected_completion_date": "2026-07-09",
+        "status": "pending"
+      },
+      {
+        "stage_number": 6,
+        "name": "Form G-28 (Attorney Representation)",
+        "description": "Prepare and send Form G-28 for online signature",
+        "documents_required": [
+          "Form G-28"
+        ],
+        "responsible_party": "Attorney",
+        "estimated_duration_days": 1,
+        "expected_completion_date": "2026-07-10",
+        "status": "pending"
+      },
+      {
+        "stage_number": 7,
+        "name": "Form I-129S / Supplemental Forms",
+        "description": "Prepare supplemental forms for manual signature",
+        "documents_required": [
+          "Form I-129S",
+          "supporting declarations"
+        ],
+        "responsible_party": "Attorney",
+        "estimated_duration_days": 2,
+        "expected_completion_date": "2026-07-12",
+        "status": "pending"
+      },
+      {
+        "stage_number": 8,
+        "name": "Petition Preparation & Client Approval",
+        "description": "Assemble complete petition package for client review and approval",
+        "documents_required": [
+          "Complete petition package",
+          "cover letter",
+          "all supporting docs"
+        ],
+        "responsible_party": "Attorney",
+        "estimated_duration_days": 3,
+        "expected_completion_date": "2026-07-15",
+        "status": "pending"
+      },
+      {
+        "stage_number": 9,
+        "name": "Filing Fee Payment",
+        "description": "Invoice client; collect filing fee payment",
+        "documents_required": [
+          "Invoice",
+          "payment confirmation",
+          "filing fee receipt"
+        ],
+        "responsible_party": "Admin",
+        "estimated_duration_days": 1,
+        "expected_completion_date": "2026-07-16",
+        "status": "pending"
+      },
+      {
+        "stage_number": 10,
+        "name": "Petition Submission",
+        "description": "Submit petition to USCIS / relevant authority",
+        "documents_required": [
+          "Filed petition",
+          "USCIS receipt notice (I-797)"
+        ],
+        "responsible_party": "Attorney",
+        "estimated_duration_days": 1,
+        "expected_completion_date": "2026-07-17",
+        "status": "pending"
+      },
+      {
+        "stage_number": 11,
+        "name": "Government Processing / Await Decision",
+        "description": "Monitor case; respond to any RFEs",
+        "documents_required": [
+          "Receipt notice",
+          "RFE responses if needed"
+        ],
+        "responsible_party": "Peter (Case Manager)",
+        "estimated_duration_days": 90,
+        "expected_completion_date": "2026-10-15",
+        "status": "pending"
+      },
+      {
+        "stage_number": 12,
+        "name": "Approval & Next Steps",
+        "description": "Upon approval, invoice and initiate next phase (consular processing, AOS, or visa issuance)",
+        "documents_required": [
+          "Approval notice (I-797)",
+          "DS-160",
+          "NVC checklist"
+        ],
+        "responsible_party": "Attorney / Paralegal",
+        "estimated_duration_days": 5,
+        "expected_completion_date": "2026-10-20",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "plan_id": "f3b1c1b0-5c3e-4c5e-8b8e-1c1c1b1c1b1c",
+    "visa_type": "L1",
+    "client_name": "Larry Tier",
+    "client_id": "C445",
     "status": "draft",
     "created_at": "2026-06-12T00:00:00Z",
     "approved_at": null,
