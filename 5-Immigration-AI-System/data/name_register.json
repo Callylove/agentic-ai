@@ -1,0 +1,13 @@
+[
+  {
+    "client_id": "C1234",
+    "legal_full_name": "Mary Rillies",
+    "first_name": "Mary",
+    "middle_name": null,
+    "last_name": "Rils",
+    "preferred_name": null,
+    "document_source": "Passport",
+    "created_at": "2026-06-12T15:51:49.044316",
+    "updated_at": "2026-06-12T15:51:49.044316"
+  }
+]
